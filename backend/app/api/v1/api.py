@@ -7,11 +7,13 @@ from app.api.v1.endpoints import (
     collision,
     documents,
     dora_register,
+    hierarchy_graph,
     horizon,
     metrics,
     negotiation_sim,
     ocr,
     portfolio,
+    ragas_eval,
     rerank,
     tenants,
     zugferd,
@@ -24,11 +26,13 @@ api_router.include_router(cache.router)
 api_router.include_router(collision.router)
 api_router.include_router(documents.router)
 api_router.include_router(dora_register.router)
+api_router.include_router(hierarchy_graph.router)
 api_router.include_router(horizon.router)
 api_router.include_router(metrics.router, prefix="/metrics", tags=["Metrics & Observability"])
 api_router.include_router(negotiation_sim.router)
 api_router.include_router(ocr.router)
 api_router.include_router(portfolio.router)
+api_router.include_router(ragas_eval.router)
 api_router.include_router(rerank.router)
 api_router.include_router(tenants.router)
 api_router.include_router(zugferd.router)

@@ -30,6 +30,8 @@ import { RegulatoryConflictMatrixModal } from "@/components/RegulatoryConflictMa
 import { RegTechHorizonModal } from "@/components/RegTechHorizonModal";
 import { DoraRegisterRemediationModal } from "@/components/DoraRegisterRemediationModal";
 import { NegotiationSimulatorModal } from "@/components/NegotiationSimulatorModal";
+import { RagasEvalModal } from "@/components/RagasEvalModal";
+import { ContractHierarchyModal } from "@/components/ContractHierarchyModal";
 import { Language } from "@/lib/i18n";
 import { uploadDocument, listDocuments, UserProfile, DocumentItem, TenantItem, getCurrentTenantContext } from "@/lib/api";
 import { Bot } from "lucide-react";
@@ -73,6 +75,8 @@ export default function Home() {
   const [isHorizonModalOpen, setIsHorizonModalOpen] = useState(false);
   const [isDoraRegisterModalOpen, setIsDoraRegisterModalOpen] = useState(false);
   const [isNegotiationSimOpen, setIsNegotiationSimOpen] = useState(false);
+  const [isRagasEvalModalOpen, setIsRagasEvalModalOpen] = useState(false);
+  const [isContractHierarchyModalOpen, setIsContractHierarchyModalOpen] = useState(false);
   const [activeTenant, setActiveTenant] = useState<TenantItem | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
@@ -305,6 +309,8 @@ export default function Home() {
         onOpenHorizonScanner={() => setIsHorizonModalOpen(true)}
         onOpenDoraRegister={() => setIsDoraRegisterModalOpen(true)}
         onOpenNegotiationSim={() => setIsNegotiationSimOpen(true)}
+        onOpenRagasEval={() => setIsRagasEvalModalOpen(true)}
+        onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
         activeTenantName={activeTenant ? `Mandant: ${activeTenant.name.split(" ")[0]}` : undefined}
       />
 
@@ -714,6 +720,8 @@ export default function Home() {
         onOpenHorizonScanner={() => setIsHorizonModalOpen(true)}
         onOpenDoraRegister={() => setIsDoraRegisterModalOpen(true)}
         onOpenNegotiationSim={() => setIsNegotiationSimOpen(true)}
+        onOpenRagasEval={() => setIsRagasEvalModalOpen(true)}
+        onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
         availableDocuments={availableDocuments}
         onSelectDocument={handleSelectDocument}
       />
@@ -781,6 +789,18 @@ export default function Home() {
         onClose={() => setIsNegotiationSimOpen(false)}
         documentId={documentId || undefined}
         documentFilename={documentName || undefined}
+      />
+
+      {/* Day 43: Autonomous Ragas & TruLens Regulatory Evaluation Modal */}
+      <RagasEvalModal
+        isOpen={isRagasEvalModalOpen}
+        onClose={() => setIsRagasEvalModalOpen(false)}
+      />
+
+      {/* Day 44: Multi-Document Contract Hierarchy & Statutory Precedence Graph Modal */}
+      <ContractHierarchyModal
+        isOpen={isContractHierarchyModalOpen}
+        onClose={() => setIsContractHierarchyModalOpen(false)}
       />
     </div>
   );

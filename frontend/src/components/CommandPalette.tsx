@@ -21,6 +21,7 @@ import {
   Radio,
   ClipboardList,
   Handshake,
+  Target,
   Flame,
   Landmark,
   Layers,
@@ -62,6 +63,8 @@ interface CommandPaletteProps {
   onOpenHorizonScanner?: () => void;
   onOpenDoraRegister?: () => void;
   onOpenNegotiationSim?: () => void;
+  onOpenRagasEval?: () => void;
+  onOpenContractHierarchy?: () => void;
   availableDocuments?: any[];
   onSelectDocument?: (doc: any) => void;
 }
@@ -90,6 +93,8 @@ export function CommandPalette({
   onOpenHorizonScanner,
   onOpenDoraRegister,
   onOpenNegotiationSim,
+  onOpenRagasEval,
+  onOpenContractHierarchy,
   availableDocuments = [],
   onSelectDocument,
 }: CommandPaletteProps) {
@@ -224,6 +229,38 @@ export function CommandPalette({
             shortcut: "V S",
             action: () => {
               onOpenNegotiationSim();
+              onClose();
+            },
+          },
+        ]
+      : []),
+    ...(onOpenRagasEval
+      ? [
+          {
+            id: "reg-ragas-eval",
+            title_de: "Ragas & TruLens RAG-Triad Evaluation (Faktentreue > 90%)",
+            title_en: "Ragas & TruLens RAG-Triad Evaluation (Faithfulness > 90%)",
+            category: "regulatory" as const,
+            icon: Target,
+            shortcut: "R E",
+            action: () => {
+              onOpenRagasEval();
+              onClose();
+            },
+          },
+        ]
+      : []),
+    ...(onOpenContractHierarchy
+      ? [
+          {
+            id: "reg-contract-hierarchy",
+            title_de: "Vertragshierarchie & BGB § 305b Kollisions-Graph (Einzelauftrag > AGB)",
+            title_en: "Contract Hierarchy & BGB § 305b Precedence Graph (Order Form > T&C)",
+            category: "regulatory" as const,
+            icon: Network,
+            shortcut: "V H",
+            action: () => {
+              onOpenContractHierarchy();
               onClose();
             },
           },

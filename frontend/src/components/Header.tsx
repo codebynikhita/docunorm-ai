@@ -23,6 +23,8 @@ import {
   Radio,
   ClipboardList,
   Handshake,
+  Target,
+  Network,
 } from "lucide-react";
 import { Language, translations } from "@/lib/i18n";
 import { UserProfile } from "@/lib/api";
@@ -53,6 +55,8 @@ interface HeaderProps {
   onOpenHorizonScanner?: () => void;
   onOpenDoraRegister?: () => void;
   onOpenNegotiationSim?: () => void;
+  onOpenRagasEval?: () => void;
+  onOpenContractHierarchy?: () => void;
   activeTenantName?: string;
 }
 
@@ -78,6 +82,8 @@ export function Header({
   onOpenHorizonScanner,
   onOpenDoraRegister,
   onOpenNegotiationSim,
+  onOpenRagasEval,
+  onOpenContractHierarchy,
   activeTenantName,
 }: HeaderProps) {
   const t = translations[lang];
@@ -297,6 +303,32 @@ export function Header({
             <Handshake className="w-3 h-3 text-teal-400" />
             <span className="hidden xl:inline">Verhandlungs-Simulator</span>
             <span className="xl:hidden">Simulator</span>
+          </button>
+        )}
+
+        {/* Day 43: Autonomous Ragas & TruLens Evaluation Engine Trigger */}
+        {onOpenRagasEval && (
+          <button
+            onClick={onOpenRagasEval}
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-emerald-500/30 hover:border-emerald-500/70 text-emerald-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            title="Ragas & TruLens RAG-Triad Evaluation (EU AI Act Art. 12, DORA Art. 30, Faithfulness > 90%)"
+          >
+            <Target className="w-3 h-3 text-emerald-400" />
+            <span className="hidden xl:inline">Ragas-Eval</span>
+            <span className="xl:hidden">Eval</span>
+          </button>
+        )}
+
+        {/* Day 44: Contract Hierarchy & Statutory Precedence Graph Trigger */}
+        {onOpenContractHierarchy && (
+          <button
+            onClick={onOpenContractHierarchy}
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-blue-500/30 hover:border-blue-500/70 text-blue-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            title="Vertragshierarchie & BGB § 305b Kollisions-Graph (Einzelauftrag > SLA > AVV > AGB)"
+          >
+            <Network className="w-3 h-3 text-blue-400" />
+            <span className="hidden xl:inline">Hierarchie-Graph</span>
+            <span className="xl:hidden">Hierarchie</span>
           </button>
         )}
 

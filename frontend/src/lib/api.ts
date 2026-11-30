@@ -2966,6 +2966,217 @@ export async function downloadNegotiationProtocolPdf(sessionId: string): Promise
   document.body.removeChild(a);
 }
 
+// ==========================================
+// Day 43: Autonomous Ragas & TruLens Evaluation
+// ==========================================
+
+export interface EvaluationQueryCase {
+  query_id: string;
+  query: string;
+  regulatory_domain: string;
+  retrieved_contexts: string[];
+  generated_answer: string;
+  ground_truth_answer: string;
+  faithfulness_score: number;
+  answer_relevance_score: number;
+  context_precision_score: number;
+  context_recall_score: number;
+  hallucination_detected: boolean;
+  unsupported_claims: string[];
+  verified_statutory_citations: string[];
+}
+
+export interface RagasBenchmarkReport {
+  benchmark_id: string;
+  evaluated_at: string;
+  total_queries_evaluated: number;
+  mean_faithfulness: number;
+  mean_answer_relevance: number;
+  mean_context_precision: number;
+  mean_context_recall: number;
+  hallucination_rate_pct: number;
+  overall_rag_triad_score: number;
+  passed_enterprise_quality_gate: boolean;
+  query_cases: EvaluationQueryCase[];
+  sha256_benchmark_seal: string;
+}
+
+export interface RagasEvaluationRequest {
+  sample_size?: number;
+  run_live_gemini_judge?: boolean;
+}
+
+export async function runRagasEvaluation(request?: RagasEvaluationRequest): Promise<RagasBenchmarkReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/eval/ragas/run`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+    body: JSON.stringify(request || { sample_size: 5 }),
+  });
+  if (!res.ok) {
+    throw new Error(`Ragas evaluation failed (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function getLatestRagasReport(): Promise<RagasBenchmarkReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/eval/ragas/latest`, {
+    headers: {
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to fetch latest Ragas report (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function downloadRagasEvaluationPdf(signatoryName?: string): Promise<void> {
+  const params = new URLSearchParams();
+  if (signatoryName) params.append("signatory_name", signatoryName);
+  const queryStr = params.toString() ? `?${params.toString()}` : "";
+
+  const res = await fetch(`${API_BASE_URL}/api/v1/eval/ragas/export-pdf${queryStr}`, {
+    headers: {
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to download Ragas Evaluation PDF (${res.status})`);
+  }
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `RAGAS_BENCHMARK_REPORT.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+}
+
+// ==========================================
+// Day 44: Contract Hierarchy & Statutory Precedence Graph
+// ==========================================
+
+export type ContractDocumentType =
+  | "ORDER_FORM"
+  | "DATA_PROCESSING_AGREEMENT"
+  | "SECURITY_SCHEDULE"
+  | "SERVICE_LEVEL_AGREEMENT"
+  | "FRAMEWORK_AGREEMENT"
+  | "GENERAL_TERMS";
+
+export type RelationshipType = "GOVERNS" | "SUPPLEMENTS" | "OVERRIDES" | "SUPERSEDES";
+export type ClashSeverity = "CRITICAL_CLASH" | "AMBIGUOUS_CONFLICT" | "HARMONIZED";
+
+export interface DocumentNode {
+  doc_id: string;
+  title: string;
+  doc_type: ContractDocumentType;
+  precedence_rank: number;
+  effective_date: string;
+  governing_law: string;
+  parent_doc_id?: string | null;
+  child_doc_ids: string[];
+  key_clauses_count: number;
+}
+
+export interface HierarchyEdge {
+  source_doc_id: string;
+  target_doc_id: string;
+  relationship: RelationshipType;
+  binding_priority: string;
+}
+
+export interface PrecedenceClash {
+  clash_id: string;
+  topic: string;
+  higher_doc_id: string;
+  higher_doc_title: string;
+  higher_doc_type: ContractDocumentType;
+  higher_clause_excerpt: string;
+  lower_doc_id: string;
+  lower_doc_title: string;
+  lower_doc_type: ContractDocumentType;
+  lower_clause_excerpt: string;
+  statutory_precedence_rule: string;
+  resolution_verdict: string;
+  binding_effective_text: string;
+  severity: ClashSeverity;
+}
+
+export interface ContractFamilyTree {
+  tree_id: string;
+  tenant_id: string;
+  generated_at: string;
+  total_documents: number;
+  hierarchy_nodes: DocumentNode[];
+  hierarchy_edges: HierarchyEdge[];
+  detected_clashes: PrecedenceClash[];
+  precedence_integrity_score: number;
+  bgb_305b_compliance_certified: boolean;
+  sha256_tree_seal: string;
+}
+
+export interface HierarchyAnalysisRequest {
+  document_ids?: string[];
+  include_standard_templates?: boolean;
+}
+
+export async function analyzeContractHierarchy(payload?: HierarchyAnalysisRequest): Promise<ContractFamilyTree> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/hierarchy-graph/analyze`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+    body: JSON.stringify(payload || { include_standard_templates: true }),
+  });
+  if (!res.ok) {
+    throw new Error(`Hierarchy analysis failed (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function getLatestContractHierarchy(): Promise<ContractFamilyTree> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/hierarchy-graph/latest`, {
+    headers: {
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to fetch latest contract hierarchy (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function downloadContractHierarchyPdf(signatoryName?: string): Promise<void> {
+  const params = new URLSearchParams();
+  if (signatoryName) params.append("signatory_name", signatoryName);
+  const queryStr = params.toString() ? `?${params.toString()}` : "";
+
+  const res = await fetch(`${API_BASE_URL}/api/v1/hierarchy-graph/export-pdf${queryStr}`, {
+    headers: {
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to download Contract Hierarchy PDF (${res.status})`);
+  }
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `VERTRAGSHIERARCHIE_GUTACHTEN.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+}
+
 
 
 
