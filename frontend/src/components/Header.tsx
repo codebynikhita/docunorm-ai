@@ -25,6 +25,7 @@ import {
   Handshake,
   Target,
   Network,
+  Cpu,
 } from "lucide-react";
 import { Language, translations } from "@/lib/i18n";
 import { UserProfile } from "@/lib/api";
@@ -57,6 +58,7 @@ interface HeaderProps {
   onOpenNegotiationSim?: () => void;
   onOpenRagasEval?: () => void;
   onOpenContractHierarchy?: () => void;
+  onOpenEuAiAct?: () => void;
   activeTenantName?: string;
 }
 
@@ -84,6 +86,7 @@ export function Header({
   onOpenNegotiationSim,
   onOpenRagasEval,
   onOpenContractHierarchy,
+  onOpenEuAiAct,
   activeTenantName,
 }: HeaderProps) {
   const t = translations[lang];
@@ -214,7 +217,8 @@ export function Header({
       </div>
 
       {/* 3. Right: Sovereign Telemetry Status, User Profile, Certificate Export, Theme & Language */}
-      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 justify-end">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 py-1">
         {/* Day 30: Enterprise Multi-Tenant Partition Selector Trigger */}
         {onOpenTenantSelector && (
           <button
@@ -331,6 +335,20 @@ export function Header({
             <span className="xl:hidden">Hierarchie</span>
           </button>
         )}
+
+        {/* Day 45: EU AI Act & BaFin MaRisk AT 7.2 Conformity Auditor Trigger */}
+        {onOpenEuAiAct && (
+          <button
+            onClick={onOpenEuAiAct}
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-violet-500/30 hover:border-violet-500/70 text-violet-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            title="EU AI Act (VO 2024/1689) & BaFin MaRisk AT 7.2 Konformitätsprüfung & Art. 27 FRIA"
+          >
+            <Cpu className="w-3 h-3 text-violet-400" />
+            <span className="hidden xl:inline">EU AI Act</span>
+            <span className="xl:hidden">AI Act</span>
+          </button>
+        )}
+        </div>
 
         {/* High-Craft Sovereign Infrastructure Indicator (Option A) */}
         <div className="relative group hidden 2xl:block">

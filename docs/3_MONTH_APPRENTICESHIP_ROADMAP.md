@@ -8,11 +8,11 @@
 
 ---
 
-## 🏆 Current Progress: Day 31 Complete! (31 / 90 Days)
+## 🏆 Current Progress: Day 45 Complete! (45 / 90 Days)
 
 ```
-[███████████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 34.4% Completed
-Month 2 Enterprise Hardening Active • All Unit Tests Passing (119/119) • Cross-Encoder Re-Ranking & Two-Stage RAG Live
+[█████████████████████████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 50.0% Completed
+Month 2 Enterprise Hardening Active • All Unit Tests Passing (191/191) • EU AI Act Art. 47 & MaRisk AT 7.2 Conformity Live
 ```
 
 ---
@@ -693,6 +693,26 @@ Month 2 Enterprise Hardening Active • All Unit Tests Passing (119/119) • Cro
     - Header trigger button (`🌳 Hierarchie-Graph`) and Command Palette shortcut (`V H`).
   * **Quality Gates & Tests (`backend/tests/test_hierarchy_graph.py`):**
     - **186/186 backend Pytest tests passing (100%)** (6 new tests in `test_hierarchy_graph.py`).
+    - **0 Ruff lint errors** across backend codebase.
+    - **0 TypeScript compilation errors** (`tsc --noEmit`).
+    - **0 ESLint warnings** (`eslint src/`).
+    - **Next.js production build succeeded** (`npm run build`).
+* [x] **Day 45 (Tue, Dec 1):** EU AI Act (VO (EU) 2024/1689) & BaFin MaRisk AT 7.2 Conformity Auditor (`backend/app/schemas/eu_ai_act.py`, `backend/app/services/eu_ai_act_engine.py`, `backend/app/api/v1/endpoints/eu_ai_act.py`).
+  * **Architecture & Statutory AI Governance Engine:**
+    - Automated High-Risk Annex III classification (*Anhang III Nr. 5 lit. b Kreditwürdigkeitsprüfung & Finanzaufsicht*), Art. 5 prohibited practice detection (*Social Scoring*, *unterschwellige Manipulation*, *Emotionserkennung am Arbeitsplatz*, *biometrische Echtzeit-Fernidentifizierung*), and vendor contract clause gap analysis.
+    - **8 Statutory High-Risk & Governance Audits:** Art. 9 (Risk Management & MaRisk AT 7.2), Art. 10 (Data Governance & Bias Control), Art. 12 (WORM Automatic Logging & Trace-IDs), Art. 13 (Transparency & Bounding-Box Attribution), Art. 14 (Human Oversight & Stop-Button), Art. 15 (Accuracy, Ragas Faithfulness > 90%, Adversarial Robustness), Art. 25 (AI Value-Chain Documentation), and Art. 27/50 (FRIA & Transparency Disclosures).
+    - **Fundamental Rights Impact Assessment (FRIA gem. Art. 27 VO (EU) 2024/1689):** Evaluates EU Charter of Fundamental Rights dimensions (Art. 21 Non-Discrimination, Art. 8 Data Protection / DSGVO Art. 22, Art. 47 Effective Remedy) with residual risk ratings and mitigation covenants.
+    - **Certified DIN 5008 EU Declaration of Conformity (Art. 47 / Anhang V) PDF Generator (`generate_conformity_declaration_pdf`):** Produces official 2-page PDF dossiers with CE readiness status, 8-article compliance matrix, Art. 27 FRIA assessment, binding Art. 25/14 AI Addendum clause, and cryptographic SHA-256 seal.
+  * **FastAPI REST Endpoints (`backend/app/api/v1/endpoints/eu_ai_act.py`):**
+    - `POST /api/v1/eu-ai-act/analyze`: Runs EU AI Act & MaRisk AT 7.2 conformity audit across canonical systems or custom vendor clauses.
+    - `GET /api/v1/eu-ai-act/latest`: Retrieves latest conformity scorecard and FRIA report.
+    - `GET /api/v1/eu-ai-act/export-pdf`: Streams certified 2-page DIN 5008 Art. 47 EU Declaration of Conformity PDF.
+  * **Frontend Enterprise Workbench (`frontend/src/components/EuAiActModal.tsx`, `Header.tsx`, `CommandPalette.tsx`, `api.ts`):**
+    - Interactive preset scenario switcher (Sovereign Bank AI, Defective Black-Box SaaS Clause, Art. 5 Prohibited Practice) and live custom vendor clause analyzer.
+    - 4 KPI scorecard dials (Risk Tier, Overall Conformity Score, Art. 47 CE Readiness, Art. 27 FRIA Status), 8-article compliance grid, FRIA tab, and 1-click Copy for Art. 25/14 AI Addendum Clause.
+    - Header trigger pill (`🇪🇺 EU AI Act`) with non-overflowing responsive pill cluster and Command Palette shortcut (`A I`).
+  * **Quality Gates & Tests (`backend/tests/test_eu_ai_act_engine.py`):**
+    - **191/191 backend Pytest tests passing (100%)** (5 new tests in `test_eu_ai_act_engine.py`).
     - **0 Ruff lint errors** across backend codebase.
     - **0 TypeScript compilation errors** (`tsc --noEmit`).
     - **0 ESLint warnings** (`eslint src/`).

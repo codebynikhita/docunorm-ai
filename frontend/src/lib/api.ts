@@ -3177,6 +3177,109 @@ export async function downloadContractHierarchyPdf(signatoryName?: string): Prom
   document.body.removeChild(a);
 }
 
+// ==========================================
+// Day 45: EU AI Act (VO 2024/1689) & BaFin MaRisk AT 7.2 Conformity
+// ==========================================
+
+export type AiRiskTier = "UNACCEPTABLE_RISK" | "HIGH_RISK" | "LIMITED_RISK" | "MINIMAL_RISK";
+export type ArticleComplianceStatus = "COMPLIANT" | "PARTIAL_GAP" | "NON_COMPLIANT";
+
+export interface AiActRequirementCheck {
+  check_id: string;
+  article_ref: string;
+  title_de: string;
+  statutory_mandate_de: string;
+  status: ArticleComplianceStatus;
+  score: number;
+  contractual_evidence: string;
+  remediation_action_de?: string | null;
+}
+
+export interface FriaDimensionResult {
+  dimension_id: string;
+  fundamental_right: string;
+  affected_groups: string;
+  residual_risk_level: string;
+  mitigation_covenant: string;
+}
+
+export interface EuAiActConformityReport {
+  audit_id: string;
+  audited_at: string;
+  tenant_id: string;
+  system_name: string;
+  annex_iii_domain: string;
+  deployer_sector: string;
+  risk_tier: AiRiskTier;
+  overall_conformity_score: number;
+  ce_conformity_ready: boolean;
+  prohibited_practices_detected: string[];
+  article_checks: AiActRequirementCheck[];
+  fria_assessment: FriaDimensionResult[];
+  contract_gap_warnings: string[];
+  recommended_ai_addendum_clause: string;
+  sha256_conformity_seal: string;
+}
+
+export interface EuAiActAuditRequest {
+  system_name?: string;
+  annex_iii_domain?: string;
+  deployer_sector?: string;
+  document_id?: string | null;
+  custom_clause_text?: string | null;
+}
+
+export async function analyzeEuAiActConformity(payload?: EuAiActAuditRequest): Promise<EuAiActConformityReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/eu-ai-act/analyze`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+    body: JSON.stringify(payload || {}),
+  });
+  if (!res.ok) {
+    throw new Error(`EU AI Act conformity audit failed (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function getLatestEuAiActReport(): Promise<EuAiActConformityReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/eu-ai-act/latest`, {
+    headers: {
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to fetch latest EU AI Act report (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function downloadEuAiActPdf(signatoryName?: string): Promise<void> {
+  const params = new URLSearchParams();
+  if (signatoryName) params.append("signatory_name", signatoryName);
+  const queryStr = params.toString() ? `?${params.toString()}` : "";
+
+  const res = await fetch(`${API_BASE_URL}/api/v1/eu-ai-act/export-pdf${queryStr}`, {
+    headers: {
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to download EU AI Act Conformity PDF (${res.status})`);
+  }
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `EU_AI_ACT_KONFORMITAETSERKLAERUNG.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+}
+
 
 
 

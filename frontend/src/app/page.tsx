@@ -32,6 +32,7 @@ import { DoraRegisterRemediationModal } from "@/components/DoraRegisterRemediati
 import { NegotiationSimulatorModal } from "@/components/NegotiationSimulatorModal";
 import { RagasEvalModal } from "@/components/RagasEvalModal";
 import { ContractHierarchyModal } from "@/components/ContractHierarchyModal";
+import { EuAiActModal } from "@/components/EuAiActModal";
 import { Language } from "@/lib/i18n";
 import { uploadDocument, listDocuments, UserProfile, DocumentItem, TenantItem, getCurrentTenantContext } from "@/lib/api";
 import { Bot } from "lucide-react";
@@ -77,6 +78,7 @@ export default function Home() {
   const [isNegotiationSimOpen, setIsNegotiationSimOpen] = useState(false);
   const [isRagasEvalModalOpen, setIsRagasEvalModalOpen] = useState(false);
   const [isContractHierarchyModalOpen, setIsContractHierarchyModalOpen] = useState(false);
+  const [isEuAiActModalOpen, setIsEuAiActModalOpen] = useState(false);
   const [activeTenant, setActiveTenant] = useState<TenantItem | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
@@ -311,6 +313,7 @@ export default function Home() {
         onOpenNegotiationSim={() => setIsNegotiationSimOpen(true)}
         onOpenRagasEval={() => setIsRagasEvalModalOpen(true)}
         onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
+        onOpenEuAiAct={() => setIsEuAiActModalOpen(true)}
         activeTenantName={activeTenant ? `Mandant: ${activeTenant.name.split(" ")[0]}` : undefined}
       />
 
@@ -722,6 +725,7 @@ export default function Home() {
         onOpenNegotiationSim={() => setIsNegotiationSimOpen(true)}
         onOpenRagasEval={() => setIsRagasEvalModalOpen(true)}
         onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
+        onOpenEuAiAct={() => setIsEuAiActModalOpen(true)}
         availableDocuments={availableDocuments}
         onSelectDocument={handleSelectDocument}
       />
@@ -801,6 +805,14 @@ export default function Home() {
       <ContractHierarchyModal
         isOpen={isContractHierarchyModalOpen}
         onClose={() => setIsContractHierarchyModalOpen(false)}
+      />
+
+      {/* Day 45: EU AI Act (VO 2024/1689) & BaFin MaRisk AT 7.2 Conformity Auditor Modal */}
+      <EuAiActModal
+        isOpen={isEuAiActModalOpen}
+        onClose={() => setIsEuAiActModalOpen(false)}
+        documentId={documentId || undefined}
+        documentFilename={documentName || undefined}
       />
     </div>
   );

@@ -22,6 +22,7 @@ import {
   ClipboardList,
   Handshake,
   Target,
+  Cpu,
   Flame,
   Landmark,
   Layers,
@@ -65,6 +66,7 @@ interface CommandPaletteProps {
   onOpenNegotiationSim?: () => void;
   onOpenRagasEval?: () => void;
   onOpenContractHierarchy?: () => void;
+  onOpenEuAiAct?: () => void;
   availableDocuments?: any[];
   onSelectDocument?: (doc: any) => void;
 }
@@ -95,6 +97,7 @@ export function CommandPalette({
   onOpenNegotiationSim,
   onOpenRagasEval,
   onOpenContractHierarchy,
+  onOpenEuAiAct,
   availableDocuments = [],
   onSelectDocument,
 }: CommandPaletteProps) {
@@ -261,6 +264,22 @@ export function CommandPalette({
             shortcut: "V H",
             action: () => {
               onOpenContractHierarchy();
+              onClose();
+            },
+          },
+        ]
+      : []),
+    ...(onOpenEuAiAct
+      ? [
+          {
+            id: "reg-eu-ai-act",
+            title_de: "EU AI Act (VO 2024/1689) & BaFin MaRisk AT 7.2 Konformitätsprüfung",
+            title_en: "EU AI Act (Reg 2024/1689) & BaFin MaRisk AT 7.2 Conformity Auditor",
+            category: "regulatory" as const,
+            icon: Cpu,
+            shortcut: "A I",
+            action: () => {
+              onOpenEuAiAct();
               onClose();
             },
           },

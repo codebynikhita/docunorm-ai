@@ -7,6 +7,7 @@ from app.api.v1.endpoints import (
     collision,
     documents,
     dora_register,
+    eu_ai_act,
     hierarchy_graph,
     horizon,
     metrics,
@@ -26,6 +27,7 @@ api_router.include_router(cache.router)
 api_router.include_router(collision.router)
 api_router.include_router(documents.router)
 api_router.include_router(dora_register.router)
+api_router.include_router(eu_ai_act.router)
 api_router.include_router(hierarchy_graph.router)
 api_router.include_router(horizon.router)
 api_router.include_router(metrics.router, prefix="/metrics", tags=["Metrics & Observability"])
