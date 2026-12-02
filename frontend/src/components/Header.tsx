@@ -26,6 +26,7 @@ import {
   Target,
   Network,
   Cpu,
+  Siren,
 } from "lucide-react";
 import { Language, translations } from "@/lib/i18n";
 import { UserProfile } from "@/lib/api";
@@ -59,6 +60,7 @@ interface HeaderProps {
   onOpenRagasEval?: () => void;
   onOpenContractHierarchy?: () => void;
   onOpenEuAiAct?: () => void;
+  onOpenIncidentTriage?: () => void;
   activeTenantName?: string;
 }
 
@@ -87,6 +89,7 @@ export function Header({
   onOpenRagasEval,
   onOpenContractHierarchy,
   onOpenEuAiAct,
+  onOpenIncidentTriage,
   activeTenantName,
 }: HeaderProps) {
   const t = translations[lang];
@@ -346,6 +349,19 @@ export function Header({
             <Cpu className="w-3 h-3 text-violet-400" />
             <span className="hidden xl:inline">EU AI Act</span>
             <span className="xl:hidden">AI Act</span>
+          </button>
+        )}
+
+        {/* Day 46: NIS-2 & DORA Art. 19 Incident Triage Trigger */}
+        {onOpenIncidentTriage && (
+          <button
+            onClick={onOpenIncidentTriage}
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-orange-500/30 hover:border-orange-500/70 text-orange-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            title="NIS-2 (§ 32 BSIG-E) & DORA Art. 19 Vorfalls-Meldewesen (24h / 72h / 1 Monat)"
+          >
+            <Siren className="w-3 h-3 text-orange-400" />
+            <span className="hidden xl:inline">Meldewesen</span>
+            <span className="xl:hidden">NIS-2</span>
           </button>
         )}
         </div>

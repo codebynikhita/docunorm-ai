@@ -3280,6 +3280,133 @@ export async function downloadEuAiActPdf(signatoryName?: string): Promise<void> 
   document.body.removeChild(a);
 }
 
+// ==========================================
+// Day 46: NIS-2 (§ 32 BSIG-E) & DORA Art. 19 Incident Triage
+// ==========================================
+
+export type IncidentSeverity = "MAJOR_CRITICAL" | "SIGNIFICANT_NIS2" | "MINOR_INTERNAL";
+export type NotificationStage = "EARLY_WARNING_24H" | "INTERMEDIATE_72H" | "FINAL_REPORT_30D";
+
+export interface MaterialityCriterionResult {
+  criterion_id: string;
+  criterion_name_de: string;
+  statutory_threshold_de: string;
+  observed_value_de: string;
+  threshold_triggered: boolean;
+  weight_points: number;
+}
+
+export interface NotificationTimelineStep {
+  stage: NotificationStage;
+  stage_label_de: string;
+  authority: string;
+  deadline_hours: number;
+  deadline_utc: string;
+  mandatory_payload_summary: string;
+  vendor_contract_sla_compliant: boolean;
+}
+
+export interface IncidentTriageReport {
+  triage_id: string;
+  classified_at: string;
+  tenant_id: string;
+  incident_title: string;
+  service_name: string;
+  severity: IncidentSeverity;
+  is_major_ict_incident: boolean;
+  triggered_criteria_count: number;
+  materiality_score: number;
+  criteria_breakdown: MaterialityCriterionResult[];
+  notification_timeline: NotificationTimelineStep[];
+  contractual_sla_gap_warning?: string | null;
+  recommended_sla_remediation_clause: string;
+  sha256_incident_seal: string;
+}
+
+export interface IncidentTriageRequest {
+  incident_title?: string;
+  service_name?: string;
+  affected_clients_pct?: number;
+  affected_clients_count?: number;
+  downtime_hours?: number;
+  economic_impact_eur?: number;
+  critical_function_impacted?: boolean;
+  confidentiality_data_loss?: boolean;
+  cross_border_eu_states?: number;
+  vendor_notification_sla_hours?: number;
+}
+
+export async function classifyIctIncident(payload?: IncidentTriageRequest): Promise<IncidentTriageReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/incident-triage/classify`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+    body: JSON.stringify(payload || {}),
+  });
+  if (!res.ok) {
+    throw new Error(`Incident triage classification failed (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function getLatestIncidentTriage(): Promise<IncidentTriageReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/incident-triage/latest`, {
+    headers: {
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to fetch latest incident triage (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function downloadIncidentXml(): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/incident-triage/export-xml`, {
+    headers: {
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to download BaFin/BSI Incident XML (${res.status})`);
+  }
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `BAFIN_BSI_INCIDENT_MELDUNG.xml`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+}
+
+export async function downloadIncidentPdf(signatoryName?: string): Promise<void> {
+  const params = new URLSearchParams();
+  if (signatoryName) params.append("signatory_name", signatoryName);
+  const queryStr = params.toString() ? `?${params.toString()}` : "";
+
+  const res = await fetch(`${API_BASE_URL}/api/v1/incident-triage/export-pdf${queryStr}`, {
+    headers: {
+      "X-Tenant-ID": getActiveTenantSlug(),
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to download BaFin/BSI Incident PDF (${res.status})`);
+  }
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `BAFIN_BSI_VORFALLSMELDUNG.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+}
+
 
 
 

@@ -23,6 +23,7 @@ import {
   Handshake,
   Target,
   Cpu,
+  Siren,
   Flame,
   Landmark,
   Layers,
@@ -67,6 +68,7 @@ interface CommandPaletteProps {
   onOpenRagasEval?: () => void;
   onOpenContractHierarchy?: () => void;
   onOpenEuAiAct?: () => void;
+  onOpenIncidentTriage?: () => void;
   availableDocuments?: any[];
   onSelectDocument?: (doc: any) => void;
 }
@@ -98,6 +100,7 @@ export function CommandPalette({
   onOpenRagasEval,
   onOpenContractHierarchy,
   onOpenEuAiAct,
+  onOpenIncidentTriage,
   availableDocuments = [],
   onSelectDocument,
 }: CommandPaletteProps) {
@@ -280,6 +283,22 @@ export function CommandPalette({
             shortcut: "A I",
             action: () => {
               onOpenEuAiAct();
+              onClose();
+            },
+          },
+        ]
+      : []),
+    ...(onOpenIncidentTriage
+      ? [
+          {
+            id: "reg-incident-triage",
+            title_de: "NIS-2 (§ 32 BSIG-E) & DORA Art. 19 Vorfalls-Meldewesen (24h/72h)",
+            title_en: "NIS-2 & DORA Art. 19 Major ICT Incident Triage & 24h/72h Reporting",
+            category: "regulatory" as const,
+            icon: Siren,
+            shortcut: "I T",
+            action: () => {
+              onOpenIncidentTriage();
               onClose();
             },
           },

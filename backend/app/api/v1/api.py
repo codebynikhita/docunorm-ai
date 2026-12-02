@@ -10,6 +10,7 @@ from app.api.v1.endpoints import (
     eu_ai_act,
     hierarchy_graph,
     horizon,
+    incident_triage,
     metrics,
     negotiation_sim,
     ocr,
@@ -30,6 +31,7 @@ api_router.include_router(dora_register.router)
 api_router.include_router(eu_ai_act.router)
 api_router.include_router(hierarchy_graph.router)
 api_router.include_router(horizon.router)
+api_router.include_router(incident_triage.router)
 api_router.include_router(metrics.router, prefix="/metrics", tags=["Metrics & Observability"])
 api_router.include_router(negotiation_sim.router)
 api_router.include_router(ocr.router)

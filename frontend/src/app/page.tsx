@@ -33,6 +33,7 @@ import { NegotiationSimulatorModal } from "@/components/NegotiationSimulatorModa
 import { RagasEvalModal } from "@/components/RagasEvalModal";
 import { ContractHierarchyModal } from "@/components/ContractHierarchyModal";
 import { EuAiActModal } from "@/components/EuAiActModal";
+import { IncidentTriageModal } from "@/components/IncidentTriageModal";
 import { Language } from "@/lib/i18n";
 import { uploadDocument, listDocuments, UserProfile, DocumentItem, TenantItem, getCurrentTenantContext } from "@/lib/api";
 import { Bot } from "lucide-react";
@@ -79,6 +80,7 @@ export default function Home() {
   const [isRagasEvalModalOpen, setIsRagasEvalModalOpen] = useState(false);
   const [isContractHierarchyModalOpen, setIsContractHierarchyModalOpen] = useState(false);
   const [isEuAiActModalOpen, setIsEuAiActModalOpen] = useState(false);
+  const [isIncidentTriageModalOpen, setIsIncidentTriageModalOpen] = useState(false);
   const [activeTenant, setActiveTenant] = useState<TenantItem | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
@@ -314,6 +316,7 @@ export default function Home() {
         onOpenRagasEval={() => setIsRagasEvalModalOpen(true)}
         onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
         onOpenEuAiAct={() => setIsEuAiActModalOpen(true)}
+        onOpenIncidentTriage={() => setIsIncidentTriageModalOpen(true)}
         activeTenantName={activeTenant ? `Mandant: ${activeTenant.name.split(" ")[0]}` : undefined}
       />
 
@@ -726,6 +729,7 @@ export default function Home() {
         onOpenRagasEval={() => setIsRagasEvalModalOpen(true)}
         onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
         onOpenEuAiAct={() => setIsEuAiActModalOpen(true)}
+        onOpenIncidentTriage={() => setIsIncidentTriageModalOpen(true)}
         availableDocuments={availableDocuments}
         onSelectDocument={handleSelectDocument}
       />
@@ -813,6 +817,12 @@ export default function Home() {
         onClose={() => setIsEuAiActModalOpen(false)}
         documentId={documentId || undefined}
         documentFilename={documentName || undefined}
+      />
+
+      {/* Day 46: NIS-2 & DORA Art. 19 Incident Triage Modal */}
+      <IncidentTriageModal
+        isOpen={isIncidentTriageModalOpen}
+        onClose={() => setIsIncidentTriageModalOpen(false)}
       />
     </div>
   );

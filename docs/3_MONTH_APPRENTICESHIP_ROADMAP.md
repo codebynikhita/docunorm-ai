@@ -8,11 +8,11 @@
 
 ---
 
-## 🏆 Current Progress: Day 45 Complete! (45 / 90 Days)
+## 🏆 Current Progress: Day 46 Complete! (46 / 90 Days)
 
 ```
-[█████████████████████████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 50.0% Completed
-Month 2 Enterprise Hardening Active • All Unit Tests Passing (191/191) • EU AI Act Art. 47 & MaRisk AT 7.2 Conformity Live
+[██████████████████████████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 51.1% Completed
+Month 2 Enterprise Hardening Active • All Unit Tests Passing (196/196) • NIS-2 & DORA Art. 19 Incident Triage Live
 ```
 
 ---
@@ -713,6 +713,27 @@ Month 2 Enterprise Hardening Active • All Unit Tests Passing (191/191) • EU 
     - Header trigger pill (`🇪🇺 EU AI Act`) with non-overflowing responsive pill cluster and Command Palette shortcut (`A I`).
   * **Quality Gates & Tests (`backend/tests/test_eu_ai_act_engine.py`):**
     - **191/191 backend Pytest tests passing (100%)** (5 new tests in `test_eu_ai_act_engine.py`).
+    - **0 Ruff lint errors** across backend codebase.
+    - **0 TypeScript compilation errors** (`tsc --noEmit`).
+    - **0 ESLint warnings** (`eslint src/`).
+    - **Next.js production build succeeded** (`npm run build`).
+* [x] **Day 46 (Wed, Dec 2):** NIS-2 (§ 32 BSIG-E) & DORA Art. 19 Major ICT Incident Classification & 24h/72h/1-Month Meldewesen Engine (`backend/app/schemas/incident_triage.py`, `backend/app/services/incident_triage_engine.py`, `backend/app/api/v1/endpoints/incident_triage.py`).
+  * **Architecture & Quantitative Materiality Thresholds (Delegated Regulation (EU) 2024/1772):**
+    - Evaluates ICT incidents across all **7 statutory materiality gates**: Critical Functions Impacted (Art. 18 Abs. 1), Affected Clients (>= 10% or >= 100,000), Service Downtime (>= 2h critical / >= 24h general), Data & Confidentiality Loss, Economic Impact (>= EUR 100,000), Cross-Border EU Spread (>= 2 states), and Reputational Escalation.
+    - Automated classification into `MAJOR_CRITICAL`, `SIGNIFICANT_NIS2`, and `MINOR_INTERNAL` with exact UTC deadlines for the 3-stage BaFin MVP & BSI reporting clock (**4h/24h Early Warning**, **72h Intermediate IOC Report**, **30-Day Final Post-Mortem**).
+    - **Contractual Vendor Notification SLA Conflict Check:** Flags vendor SLAs exceeding the statutory 4h/24h reporting clock and synthesizes a binding German remediation clause (`§ 16a Gesetzliche IKT-Vorfallsmeldefrist`).
+    - **Multi-Format Regulatory Exports:** Generates structured `DORA_Art19_NIS2_IncidentNotification` XML payloads (`export_bafin_bsi_xml`) and certified 2-page DIN 5008 PDF dossiers (`generate_incident_dossier_pdf`) with SHA-256 integrity seal.
+  * **FastAPI REST Endpoints (`backend/app/api/v1/endpoints/incident_triage.py`):**
+    - `POST /api/v1/incident-triage/classify`: Classifies incidents and checks vendor SLA deadline compatibility.
+    - `GET /api/v1/incident-triage/latest`: Retrieves latest incident classification and timeline.
+    - `GET /api/v1/incident-triage/export-xml`: Streams BaFin MVP / BSI Meldeportal XML payload.
+    - `GET /api/v1/incident-triage/export-pdf`: Streams certified 2-page DIN 5008 BaFin/BSI Incident Dossier PDF.
+  * **Frontend Enterprise Workbench (`frontend/src/components/IncidentTriageModal.tsx`, `Header.tsx`, `CommandPalette.tsx`, `api.ts`):**
+    - Interactive preset selector (Major Banking Incident, US-Cloud 48h SLA Breach, Minor Internal) and real-time numeric sliders/inputs for downtime hours, affected clients %, and vendor SLA hours.
+    - 4 KPI cards, 7-criterion threshold breakdown grid, 3-stage UTC deadline timeline with 1-click Copy for `§ 16a`, and XML/PDF export buttons.
+    - Header trigger pill (`🚨 Meldewesen` / `NIS-2`) and Command Palette shortcut (`I T`).
+  * **Quality Gates & Tests (`backend/tests/test_incident_triage_engine.py`):**
+    - **196/196 backend Pytest tests passing (100%)** (5 new tests in `test_incident_triage_engine.py`).
     - **0 Ruff lint errors** across backend codebase.
     - **0 TypeScript compilation errors** (`tsc --noEmit`).
     - **0 ESLint warnings** (`eslint src/`).
