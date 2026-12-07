@@ -3407,6 +3407,305 @@ export async function downloadIncidentPdf(signatoryName?: string): Promise<void>
   document.body.removeChild(a);
 }
 
+// ==========================================
+// Day 47: DORA Art. 26-27 TLPT & TIBER-DE
+// ==========================================
+
+export type TlptReadinessStatus = "TLPT_CERTIFIED" | "CONDITIONAL_GAPS" | "BLOCKED_NON_COMPLIANT";
+
+export interface TlptCheckItem {
+  check_id: string;
+  article_ref: string;
+  title_de: string;
+  status: string;
+  score: number;
+  finding_de: string;
+  remediation_de?: string | null;
+}
+
+export interface TiberPhaseSchedule {
+  phase: string;
+  phase_label_de: string;
+  authority_oversight: string;
+  duration_weeks: number;
+  mandatory_deliverable: string;
+}
+
+export interface TlptAuditReport {
+  audit_id: string;
+  audited_at: string;
+  tenant_id: string;
+  provider_name: string;
+  critical_function_name: string;
+  readiness_status: TlptReadinessStatus;
+  overall_tlpt_score: number;
+  months_until_next_mandatory_tlpt: number;
+  checks: TlptCheckItem[];
+  tiber_phases: TiberPhaseSchedule[];
+  recommended_tlpt_clause: string;
+  sha256_tlpt_seal: string;
+}
+
+export async function auditTlptReadiness(payload?: {
+  provider_name?: string;
+  critical_function_name?: string;
+  custom_contract_clause?: string | null;
+  last_tlpt_months_ago?: number;
+  pooled_tlpt_supported?: boolean;
+}): Promise<TlptAuditReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/tlpt/audit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Tenant-ID": getActiveTenantSlug() },
+    body: JSON.stringify(payload || {}),
+  });
+  if (!res.ok) throw new Error(`TLPT audit failed (${res.status})`);
+  return res.json();
+}
+
+export async function getLatestTlptReport(): Promise<TlptAuditReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/tlpt/latest`, {
+    headers: { "X-Tenant-ID": getActiveTenantSlug() },
+  });
+  if (!res.ok) throw new Error(`Failed to fetch latest TLPT report (${res.status})`);
+  return res.json();
+}
+
+export async function downloadTlptPdf(): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/tlpt/export-pdf`, {
+    headers: { "X-Tenant-ID": getActiveTenantSlug() },
+  });
+  if (!res.ok) throw new Error(`Failed to download TLPT PDF (${res.status})`);
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `DORA_TLPT_TIBER_DE_TESTAT.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+}
+
+// ==========================================
+// Day 48: BSI TR-02102-1 Crypto & Schrems TIA
+// ==========================================
+
+export type KeyCustodyModel = "SOVEREIGN_EU_HYOK" | "EU_HSM_BYOK" | "VENDOR_MANAGED_KEYS";
+export type TransferComplianceGrade = "SOVEREIGN_EXEMPT" | "TIA_PROTECTED" | "SCHREMS_BLOCKED";
+
+export interface CipherSuiteAudit {
+  algorithm_name: string;
+  usage_scope: string;
+  bsi_tr_02102_compliant: boolean;
+  pqc_ready: boolean;
+  assessment_note: string;
+}
+
+export interface CryptoGovernanceReport {
+  audit_id: string;
+  audited_at: string;
+  tenant_id: string;
+  cloud_region: string;
+  key_custody: KeyCustodyModel;
+  parent_company_jurisdiction: string;
+  transfer_grade: TransferComplianceGrade;
+  sovereignty_score: number;
+  cloud_act_subpoena_immune: boolean;
+  cipher_audits: CipherSuiteAudit[];
+  tia_verdict_de: string;
+  recommended_hsm_covenant: string;
+  sha256_crypto_seal: string;
+}
+
+export async function auditCryptoGovernance(payload?: {
+  cloud_region?: string;
+  key_custody?: KeyCustodyModel;
+  parent_company_jurisdiction?: string;
+  encryption_at_rest?: string;
+  encryption_in_transit?: string;
+  motion_to_quash_covenant?: boolean;
+}): Promise<CryptoGovernanceReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/crypto-governance/audit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Tenant-ID": getActiveTenantSlug() },
+    body: JSON.stringify(payload || {}),
+  });
+  if (!res.ok) throw new Error(`Crypto governance audit failed (${res.status})`);
+  return res.json();
+}
+
+export async function getLatestCryptoGovernance(): Promise<CryptoGovernanceReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/crypto-governance/latest`, {
+    headers: { "X-Tenant-ID": getActiveTenantSlug() },
+  });
+  if (!res.ok) throw new Error(`Failed to fetch crypto governance (${res.status})`);
+  return res.json();
+}
+
+export async function downloadCryptoTiaPdf(): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/crypto-governance/export-pdf`, {
+    headers: { "X-Tenant-ID": getActiveTenantSlug() },
+  });
+  if (!res.ok) throw new Error(`Failed to download Crypto TIA PDF (${res.status})`);
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `BSI_KRYPTO_TIA_GUTACHTEN.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+}
+
+// ==========================================
+// Day 50: BSI C5:2020 Type II & Gaia-X Cloud
+// ==========================================
+
+export type SovereigntyTier = "GAIA_X_SOVEREIGN" | "HYBRID_COMPLIANT" | "NON_SOVEREIGN_RISK";
+
+export interface BsiC5DomainScore {
+  domain_code: string;
+  domain_name_de: string;
+  controls_passed: number;
+  controls_total: number;
+  compliance_pct: number;
+  status: string;
+  evidence_note: string;
+}
+
+export interface BsiC5AuditReport {
+  audit_id: string;
+  audited_at: string;
+  tenant_id: string;
+  provider_name: string;
+  datacenter_location: string;
+  sovereignty_tier: SovereigntyTier;
+  overall_c5_score: number;
+  isae_3000_valid: boolean;
+  gaia_x_compliant: boolean;
+  domains: BsiC5DomainScore[];
+  resilience_verdict_de: string;
+  sha256_c5_seal: string;
+}
+
+export async function auditBsiC5(payload?: {
+  provider_name?: string;
+  datacenter_location?: string;
+  has_valid_c5_type_ii?: boolean;
+  eu_only_control_plane?: boolean;
+  rto_minutes?: number;
+  rpo_minutes?: number;
+}): Promise<BsiC5AuditReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/bsi-c5/audit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Tenant-ID": getActiveTenantSlug() },
+    body: JSON.stringify(payload || {}),
+  });
+  if (!res.ok) throw new Error(`BSI C5 audit failed (${res.status})`);
+  return res.json();
+}
+
+export async function getLatestBsiC5(): Promise<BsiC5AuditReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/bsi-c5/latest`, {
+    headers: { "X-Tenant-ID": getActiveTenantSlug() },
+  });
+  if (!res.ok) throw new Error(`Failed to fetch BSI C5 report (${res.status})`);
+  return res.json();
+}
+
+export async function downloadBsiC5Pdf(): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/bsi-c5/export-pdf`, {
+    headers: { "X-Tenant-ID": getActiveTenantSlug() },
+  });
+  if (!res.ok) throw new Error(`Failed to download BSI C5 PDF (${res.status})`);
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `BSI_C5_SOUVERAENITAET_ZERTIFIKAT.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+}
+
+// ==========================================
+// Day 51: Sovereign FinOps & SLA Credit Reconciliation
+// ==========================================
+
+export interface TenantTokenCostBreakdown {
+  tenant_id: string;
+  total_queries: number;
+  raw_tokens_without_cache: number;
+  billed_tokens_with_cache: number;
+  cache_savings_pct: number;
+  gross_cost_eur: number;
+  net_cost_eur: number;
+  cost_saved_eur: number;
+}
+
+export interface FinOpsSlaReport {
+  reconciliation_id: string;
+  reconciled_at: string;
+  vendor_name: string;
+  monthly_contract_fee_eur: number;
+  promised_availability_pct: number;
+  observed_availability_pct: number;
+  availability_deficit_pct: number;
+  downtime_minutes_observed: number;
+  sla_credit_tier_pct: number;
+  enforceable_sla_credit_eur: number;
+  bgb_339_delay_penalty_eur: number;
+  total_recoverable_rebate_eur: number;
+  dora_termination_right_triggered: boolean;
+  tenant_finops_summary: TenantTokenCostBreakdown[];
+  total_ai_cost_saved_eur: number;
+  settlement_verdict_de: string;
+  sha256_settlement_seal: string;
+}
+
+export async function reconcileFinOpsSla(payload?: {
+  vendor_name?: string;
+  monthly_contract_fee_eur?: number;
+  promised_availability_pct?: number;
+  observed_availability_pct?: number;
+  critical_outage_days_delay?: number;
+  cache_hit_ratio_pct?: number;
+}): Promise<FinOpsSlaReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/finops-sla/reconcile`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Tenant-ID": getActiveTenantSlug() },
+    body: JSON.stringify(payload || {}),
+  });
+  if (!res.ok) throw new Error(`FinOps SLA reconciliation failed (${res.status})`);
+  return res.json();
+}
+
+export async function getLatestFinOpsSla(): Promise<FinOpsSlaReport> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/finops-sla/latest`, {
+    headers: { "X-Tenant-ID": getActiveTenantSlug() },
+  });
+  if (!res.ok) throw new Error(`Failed to fetch FinOps SLA report (${res.status})`);
+  return res.json();
+}
+
+export async function downloadFinOpsSlaPdf(): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/finops-sla/export-pdf`, {
+    headers: { "X-Tenant-ID": getActiveTenantSlug() },
+  });
+  if (!res.ok) throw new Error(`Failed to download FinOps SLA PDF (${res.status})`);
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `FINOPS_SLA_ABRECHNUNG.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+}
+
 
 
 

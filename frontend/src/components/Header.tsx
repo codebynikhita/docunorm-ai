@@ -27,6 +27,10 @@ import {
   Network,
   Cpu,
   Siren,
+  Swords,
+  KeyRound,
+  Server,
+  Coins,
 } from "lucide-react";
 import { Language, translations } from "@/lib/i18n";
 import { UserProfile } from "@/lib/api";
@@ -61,6 +65,10 @@ interface HeaderProps {
   onOpenContractHierarchy?: () => void;
   onOpenEuAiAct?: () => void;
   onOpenIncidentTriage?: () => void;
+  onOpenTlpt?: () => void;
+  onOpenCryptoGov?: () => void;
+  onOpenBsiC5?: () => void;
+  onOpenFinOpsSla?: () => void;
   activeTenantName?: string;
 }
 
@@ -90,6 +98,10 @@ export function Header({
   onOpenContractHierarchy,
   onOpenEuAiAct,
   onOpenIncidentTriage,
+  onOpenTlpt,
+  onOpenCryptoGov,
+  onOpenBsiC5,
+  onOpenFinOpsSla,
   activeTenantName,
 }: HeaderProps) {
   const t = translations[lang];
@@ -362,6 +374,58 @@ export function Header({
             <Siren className="w-3 h-3 text-orange-400" />
             <span className="hidden xl:inline">Meldewesen</span>
             <span className="xl:hidden">NIS-2</span>
+          </button>
+        )}
+
+        {/* Day 47: DORA Art. 26 TLPT / TIBER-DE Trigger */}
+        {onOpenTlpt && (
+          <button
+            onClick={onOpenTlpt}
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-pink-500/30 hover:border-pink-500/70 text-pink-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            title="DORA Art. 26-27 TLPT & Bundesbank TIBER-DE Red-Team Auditor"
+          >
+            <Swords className="w-3 h-3 text-pink-400" />
+            <span className="hidden xl:inline">TLPT</span>
+            <span className="xl:hidden">TLPT</span>
+          </button>
+        )}
+
+        {/* Day 48: BSI TR-02102-1 & Schrems TIA Trigger */}
+        {onOpenCryptoGov && (
+          <button
+            onClick={onOpenCryptoGov}
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-cyan-500/30 hover:border-cyan-500/70 text-cyan-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            title="BSI TR-02102-1 Krypto-Governance, EU-HSM BYOK/HYOK & Schrems TIA"
+          >
+            <KeyRound className="w-3 h-3 text-cyan-400" />
+            <span className="hidden xl:inline">HSM & TIA</span>
+            <span className="xl:hidden">HSM</span>
+          </button>
+        )}
+
+        {/* Day 50: BSI C5 Type II & Gaia-X Trigger */}
+        {onOpenBsiC5 && (
+          <button
+            onClick={onOpenBsiC5}
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-teal-500/30 hover:border-teal-500/70 text-teal-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            title="BSI C5:2020 Typ II & Gaia-X Cloud-Souveränitäts-Auditor"
+          >
+            <Server className="w-3 h-3 text-teal-400" />
+            <span className="hidden xl:inline">BSI C5</span>
+            <span className="xl:hidden">C5</span>
+          </button>
+        )}
+
+        {/* Day 51: Sovereign FinOps & SLA Credits Trigger */}
+        {onOpenFinOpsSla && (
+          <button
+            onClick={onOpenFinOpsSla}
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-lime-500/30 hover:border-lime-500/70 text-lime-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            title="Sovereign AI FinOps Token-Einsparung & BGB § 339 SLA-Gutschrift Engine"
+          >
+            <Coins className="w-3 h-3 text-lime-400" />
+            <span className="hidden xl:inline">FinOps & SLA</span>
+            <span className="xl:hidden">FinOps</span>
           </button>
         )}
         </div>

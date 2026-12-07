@@ -34,6 +34,10 @@ import { RagasEvalModal } from "@/components/RagasEvalModal";
 import { ContractHierarchyModal } from "@/components/ContractHierarchyModal";
 import { EuAiActModal } from "@/components/EuAiActModal";
 import { IncidentTriageModal } from "@/components/IncidentTriageModal";
+import { TlptAuditorModal } from "@/components/TlptAuditorModal";
+import { CryptoGovernanceModal } from "@/components/CryptoGovernanceModal";
+import { BsiC5Modal } from "@/components/BsiC5Modal";
+import { FinOpsSlaModal } from "@/components/FinOpsSlaModal";
 import { Language } from "@/lib/i18n";
 import { uploadDocument, listDocuments, UserProfile, DocumentItem, TenantItem, getCurrentTenantContext } from "@/lib/api";
 import { Bot } from "lucide-react";
@@ -81,6 +85,10 @@ export default function Home() {
   const [isContractHierarchyModalOpen, setIsContractHierarchyModalOpen] = useState(false);
   const [isEuAiActModalOpen, setIsEuAiActModalOpen] = useState(false);
   const [isIncidentTriageModalOpen, setIsIncidentTriageModalOpen] = useState(false);
+  const [isTlptModalOpen, setIsTlptModalOpen] = useState(false);
+  const [isCryptoGovModalOpen, setIsCryptoGovModalOpen] = useState(false);
+  const [isBsiC5ModalOpen, setIsBsiC5ModalOpen] = useState(false);
+  const [isFinOpsSlaModalOpen, setIsFinOpsSlaModalOpen] = useState(false);
   const [activeTenant, setActiveTenant] = useState<TenantItem | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
@@ -317,6 +325,10 @@ export default function Home() {
         onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
         onOpenEuAiAct={() => setIsEuAiActModalOpen(true)}
         onOpenIncidentTriage={() => setIsIncidentTriageModalOpen(true)}
+        onOpenTlpt={() => setIsTlptModalOpen(true)}
+        onOpenCryptoGov={() => setIsCryptoGovModalOpen(true)}
+        onOpenBsiC5={() => setIsBsiC5ModalOpen(true)}
+        onOpenFinOpsSla={() => setIsFinOpsSlaModalOpen(true)}
         activeTenantName={activeTenant ? `Mandant: ${activeTenant.name.split(" ")[0]}` : undefined}
       />
 
@@ -730,6 +742,10 @@ export default function Home() {
         onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
         onOpenEuAiAct={() => setIsEuAiActModalOpen(true)}
         onOpenIncidentTriage={() => setIsIncidentTriageModalOpen(true)}
+        onOpenTlpt={() => setIsTlptModalOpen(true)}
+        onOpenCryptoGov={() => setIsCryptoGovModalOpen(true)}
+        onOpenBsiC5={() => setIsBsiC5ModalOpen(true)}
+        onOpenFinOpsSla={() => setIsFinOpsSlaModalOpen(true)}
         availableDocuments={availableDocuments}
         onSelectDocument={handleSelectDocument}
       />
@@ -823,6 +839,30 @@ export default function Home() {
       <IncidentTriageModal
         isOpen={isIncidentTriageModalOpen}
         onClose={() => setIsIncidentTriageModalOpen(false)}
+      />
+
+      {/* Day 47: DORA Art. 26 TLPT / TIBER-DE Auditor Modal */}
+      <TlptAuditorModal
+        isOpen={isTlptModalOpen}
+        onClose={() => setIsTlptModalOpen(false)}
+      />
+
+      {/* Day 48: BSI TR-02102-1 Crypto & Schrems TIA Modal */}
+      <CryptoGovernanceModal
+        isOpen={isCryptoGovModalOpen}
+        onClose={() => setIsCryptoGovModalOpen(false)}
+      />
+
+      {/* Day 50: BSI C5 Type II & Gaia-X Sovereign Cloud Modal */}
+      <BsiC5Modal
+        isOpen={isBsiC5ModalOpen}
+        onClose={() => setIsBsiC5ModalOpen(false)}
+      />
+
+      {/* Day 51: Sovereign FinOps & BGB § 339 SLA Credit Modal */}
+      <FinOpsSlaModal
+        isOpen={isFinOpsSlaModalOpen}
+        onClose={() => setIsFinOpsSlaModalOpen(false)}
       />
     </div>
   );

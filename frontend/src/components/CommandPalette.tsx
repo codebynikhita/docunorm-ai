@@ -24,6 +24,10 @@ import {
   Target,
   Cpu,
   Siren,
+  Swords,
+  KeyRound,
+  Server,
+  Coins,
   Flame,
   Landmark,
   Layers,
@@ -69,6 +73,10 @@ interface CommandPaletteProps {
   onOpenContractHierarchy?: () => void;
   onOpenEuAiAct?: () => void;
   onOpenIncidentTriage?: () => void;
+  onOpenTlpt?: () => void;
+  onOpenCryptoGov?: () => void;
+  onOpenBsiC5?: () => void;
+  onOpenFinOpsSla?: () => void;
   availableDocuments?: any[];
   onSelectDocument?: (doc: any) => void;
 }
@@ -101,6 +109,10 @@ export function CommandPalette({
   onOpenContractHierarchy,
   onOpenEuAiAct,
   onOpenIncidentTriage,
+  onOpenTlpt,
+  onOpenCryptoGov,
+  onOpenBsiC5,
+  onOpenFinOpsSla,
   availableDocuments = [],
   onSelectDocument,
 }: CommandPaletteProps) {
@@ -299,6 +311,70 @@ export function CommandPalette({
             shortcut: "I T",
             action: () => {
               onOpenIncidentTriage();
+              onClose();
+            },
+          },
+        ]
+      : []),
+    ...(onOpenTlpt
+      ? [
+          {
+            id: "reg-tlpt",
+            title_de: "DORA Art. 26 TLPT & TIBER-DE Red-Team Readiness Auditor",
+            title_en: "DORA Art. 26 TLPT & TIBER-DE Red-Team Compliance Auditor",
+            category: "regulatory" as const,
+            icon: Swords,
+            shortcut: "T L",
+            action: () => {
+              onOpenTlpt();
+              onClose();
+            },
+          },
+        ]
+      : []),
+    ...(onOpenCryptoGov
+      ? [
+          {
+            id: "reg-crypto-gov",
+            title_de: "BSI TR-02102-1 Krypto-Governance & EU-HSM Schrems TIA",
+            title_en: "BSI TR-02102-1 Crypto Governance & Schrems TIA Auditor",
+            category: "regulatory" as const,
+            icon: KeyRound,
+            shortcut: "H K",
+            action: () => {
+              onOpenCryptoGov();
+              onClose();
+            },
+          },
+        ]
+      : []),
+    ...(onOpenBsiC5
+      ? [
+          {
+            id: "reg-bsi-c5",
+            title_de: "BSI C5:2020 Typ II & Gaia-X Souveränitäts-Auditor",
+            title_en: "BSI C5:2020 Type II & Gaia-X Cloud Sovereignty Auditor",
+            category: "regulatory" as const,
+            icon: Server,
+            shortcut: "C 5",
+            action: () => {
+              onOpenBsiC5();
+              onClose();
+            },
+          },
+        ]
+      : []),
+    ...(onOpenFinOpsSla
+      ? [
+          {
+            id: "reg-finops-sla",
+            title_de: "Sovereign FinOps & BGB § 339 SLA-Gutschrift Abrechnung",
+            title_en: "Sovereign AI FinOps & SLA Credit Settlement Engine",
+            category: "regulatory" as const,
+            icon: Coins,
+            shortcut: "F O",
+            action: () => {
+              onOpenFinOpsSla();
               onClose();
             },
           },
