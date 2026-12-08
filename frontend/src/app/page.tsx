@@ -38,6 +38,7 @@ import { TlptAuditorModal } from "@/components/TlptAuditorModal";
 import { CryptoGovernanceModal } from "@/components/CryptoGovernanceModal";
 import { BsiC5Modal } from "@/components/BsiC5Modal";
 import { FinOpsSlaModal } from "@/components/FinOpsSlaModal";
+import { GovernanceHubModal } from "@/components/GovernanceHubModal";
 import { Language } from "@/lib/i18n";
 import { uploadDocument, listDocuments, UserProfile, DocumentItem, TenantItem, getCurrentTenantContext } from "@/lib/api";
 import { Bot } from "lucide-react";
@@ -89,6 +90,7 @@ export default function Home() {
   const [isCryptoGovModalOpen, setIsCryptoGovModalOpen] = useState(false);
   const [isBsiC5ModalOpen, setIsBsiC5ModalOpen] = useState(false);
   const [isFinOpsSlaModalOpen, setIsFinOpsSlaModalOpen] = useState(false);
+  const [isGovernanceHubOpen, setIsGovernanceHubOpen] = useState(false);
   const [activeTenant, setActiveTenant] = useState<TenantItem | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
@@ -307,28 +309,13 @@ export default function Home() {
         layoutMode={layoutMode}
         onLayoutChange={(lm) => setLayoutMode(lm)}
         onOpenCertificate={() => setIsCertificateOpen(true)}
-        onOpenZugferd={handleOpenZugferdSingle}
         user={user}
-        onOpenAuth={() => setIsAuthModalOpen(true)}
         onLogout={handleLogout}
         isSidebarCollapsed={isSidebarCollapsed}
         onToggleSidebar={handleToggleSidebar}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
         onOpenTenantSelector={() => setIsTenantModalOpen(true)}
-        onOpenObservability={() => setIsObservabilityOpen(true)}
-        onOpenHardening={() => setIsHardeningModalOpen(true)}
-        onOpenConflictMatrix={() => setIsConflictMatrixOpen(true)}
-        onOpenHorizonScanner={() => setIsHorizonModalOpen(true)}
-        onOpenDoraRegister={() => setIsDoraRegisterModalOpen(true)}
-        onOpenNegotiationSim={() => setIsNegotiationSimOpen(true)}
-        onOpenRagasEval={() => setIsRagasEvalModalOpen(true)}
-        onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
-        onOpenEuAiAct={() => setIsEuAiActModalOpen(true)}
-        onOpenIncidentTriage={() => setIsIncidentTriageModalOpen(true)}
-        onOpenTlpt={() => setIsTlptModalOpen(true)}
-        onOpenCryptoGov={() => setIsCryptoGovModalOpen(true)}
-        onOpenBsiC5={() => setIsBsiC5ModalOpen(true)}
-        onOpenFinOpsSla={() => setIsFinOpsSlaModalOpen(true)}
+        onOpenGovernanceHub={() => setIsGovernanceHubOpen(true)}
         activeTenantName={activeTenant ? `Mandant: ${activeTenant.name.split(" ")[0]}` : undefined}
       />
 
@@ -863,6 +850,26 @@ export default function Home() {
       <FinOpsSlaModal
         isOpen={isFinOpsSlaModalOpen}
         onClose={() => setIsFinOpsSlaModalOpen(false)}
+      />
+
+      {/* Unified RegTech Governance & AI Engineering Hub Modal */}
+      <GovernanceHubModal
+        isOpen={isGovernanceHubOpen}
+        onClose={() => setIsGovernanceHubOpen(false)}
+        onOpenObservability={() => setIsObservabilityOpen(true)}
+        onOpenHardening={() => setIsHardeningModalOpen(true)}
+        onOpenConflictMatrix={() => setIsConflictMatrixOpen(true)}
+        onOpenHorizonScanner={() => setIsHorizonModalOpen(true)}
+        onOpenDoraRegister={() => setIsDoraRegisterModalOpen(true)}
+        onOpenNegotiationSim={() => setIsNegotiationSimOpen(true)}
+        onOpenRagasEval={() => setIsRagasEvalModalOpen(true)}
+        onOpenContractHierarchy={() => setIsContractHierarchyModalOpen(true)}
+        onOpenEuAiAct={() => setIsEuAiActModalOpen(true)}
+        onOpenIncidentTriage={() => setIsIncidentTriageModalOpen(true)}
+        onOpenTlpt={() => setIsTlptModalOpen(true)}
+        onOpenCryptoGov={() => setIsCryptoGovModalOpen(true)}
+        onOpenBsiC5={() => setIsBsiC5ModalOpen(true)}
+        onOpenFinOpsSla={() => setIsFinOpsSlaModalOpen(true)}
       />
     </div>
   );

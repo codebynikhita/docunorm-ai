@@ -1,15 +1,11 @@
 import React from "react";
 import {
-  Activity,
-  FileSpreadsheet,
   Lock,
   Building2,
   LayoutGrid,
   Columns3,
-  Maximize2,
   Award,
   Bot,
-  User,
   LogOut,
   Globe,
   PanelLeftClose,
@@ -19,18 +15,6 @@ import {
   Sun,
   Terminal,
   ShieldCheck,
-  Scale,
-  Radio,
-  ClipboardList,
-  Handshake,
-  Target,
-  Network,
-  Cpu,
-  Siren,
-  Swords,
-  KeyRound,
-  Server,
-  Coins,
 } from "lucide-react";
 import { Language, translations } from "@/lib/i18n";
 import { UserProfile } from "@/lib/api";
@@ -47,28 +31,13 @@ interface HeaderProps {
   layoutMode: LayoutMode;
   onLayoutChange: (mode: LayoutMode) => void;
   onOpenCertificate?: () => void;
-  onOpenZugferd?: () => void;
   user?: UserProfile | null;
-  onOpenAuth?: () => void;
   onLogout?: () => void;
   isSidebarCollapsed?: boolean;
   onToggleSidebar?: () => void;
   onOpenCommandPalette?: () => void;
   onOpenTenantSelector?: () => void;
-  onOpenObservability?: () => void;
-  onOpenHardening?: () => void;
-  onOpenConflictMatrix?: () => void;
-  onOpenHorizonScanner?: () => void;
-  onOpenDoraRegister?: () => void;
-  onOpenNegotiationSim?: () => void;
-  onOpenRagasEval?: () => void;
-  onOpenContractHierarchy?: () => void;
-  onOpenEuAiAct?: () => void;
-  onOpenIncidentTriage?: () => void;
-  onOpenTlpt?: () => void;
-  onOpenCryptoGov?: () => void;
-  onOpenBsiC5?: () => void;
-  onOpenFinOpsSla?: () => void;
+  onOpenGovernanceHub?: () => void;
   activeTenantName?: string;
 }
 
@@ -80,28 +49,13 @@ export function Header({
   layoutMode,
   onLayoutChange,
   onOpenCertificate,
-  onOpenZugferd,
   user,
-  onOpenAuth,
   onLogout,
   isSidebarCollapsed = false,
   onToggleSidebar,
   onOpenCommandPalette,
   onOpenTenantSelector,
-  onOpenObservability,
-  onOpenHardening,
-  onOpenConflictMatrix,
-  onOpenHorizonScanner,
-  onOpenDoraRegister,
-  onOpenNegotiationSim,
-  onOpenRagasEval,
-  onOpenContractHierarchy,
-  onOpenEuAiAct,
-  onOpenIncidentTriage,
-  onOpenTlpt,
-  onOpenCryptoGov,
-  onOpenBsiC5,
-  onOpenFinOpsSla,
+  onOpenGovernanceHub,
   activeTenantName,
 }: HeaderProps) {
   const t = translations[lang];
@@ -231,14 +185,13 @@ export function Header({
         )}
       </div>
 
-      {/* 3. Right: Sovereign Telemetry Status, User Profile, Certificate Export, Theme & Language */}
-      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 justify-end">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 py-1">
-        {/* Day 30: Enterprise Multi-Tenant Partition Selector Trigger */}
+      {/* 3. Right: Tenant Partition, Unified Governance Hub, User Profile, Certificate Export, Theme & Language */}
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Multi-Tenant Partition Selector Trigger */}
         {onOpenTenantSelector && (
           <button
             onClick={onOpenTenantSelector}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-amber-500/30 hover:border-amber-500/70 text-amber-500 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-amber-500/30 hover:border-amber-500/70 text-amber-500 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
             title="Mandanten-Isolation & RLS Partitioning (GDPR Art. 32 / BaFin KWG § 25b)"
           >
             <Building2 className="w-3 h-3 text-amber-500" />
@@ -247,188 +200,17 @@ export function Header({
           </button>
         )}
 
-        {/* Day 34: Prometheus & OpenTelemetry Regulatory Observability Trigger */}
-        {onOpenObservability && (
+        {/* Unified RegTech Governance & AI Telemetry Hub */}
+        {onOpenGovernanceHub && (
           <button
-            onClick={onOpenObservability}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-purple-500/30 hover:border-purple-500/70 text-purple-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="Prometheus Metrics & OpenTelemetry Distributed Tracing (DORA RTS / EU AI Act Art. 12)"
+            onClick={onOpenGovernanceHub}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-emerald-500/35 hover:border-emerald-500/80 text-emerald-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
+            title="RegTech Governance Hub (DORA, EU AI Act, NIS-2, BSI C5, Ragas & FinOps Suites)"
           >
-            <Activity className="w-3 h-3 text-purple-400 animate-pulse" />
-            <span className="hidden xl:inline">Prometheus & OTel</span>
-            <span className="xl:hidden">OTel</span>
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="hidden sm:inline">{lang === "DE" ? "RegTech Suites" : "Suites"}</span>
           </button>
         )}
-
-        {/* Day 35: Week 5 Capstone Hardening Benchmark Trigger */}
-        {onOpenHardening && (
-          <button
-            onClick={onOpenHardening}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-emerald-500/30 hover:border-emerald-500/70 text-emerald-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="Week 5 Capstone: 100k-Token Stress Test & Enterprise Hardening Benchmark"
-          >
-            <ShieldCheck className="w-3 h-3 text-emerald-400" />
-            <span className="hidden xl:inline">100k Benchmark</span>
-            <span className="xl:hidden">100k</span>
-          </button>
-        )}
-
-        {/* Day 38: Cross-Regulatory Conflict & Incompatibility Matrix Trigger */}
-        {onOpenConflictMatrix && (
-          <button
-            onClick={onOpenConflictMatrix}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-rose-500/30 hover:border-rose-500/70 text-rose-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="Normenkollisionsprüfung & Rechtsgutachten (DORA vs. CLOUD Act vs. DSGVO)"
-          >
-            <Scale className="w-3 h-3 text-rose-400" />
-            <span className="hidden xl:inline">Kollisionsprüfung</span>
-            <span className="xl:hidden">Kollision</span>
-          </button>
-        )}
-
-        {/* Day 39: RegTech Horizon Scanner & Contract Drift Auditor Trigger */}
-        {onOpenHorizonScanner && (
-          <button
-            onClick={onOpenHorizonScanner}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-cyan-500/30 hover:border-cyan-500/70 text-cyan-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="RegTech Horizon-Scanner & Vertragsdrift (DORA RTS 2026, BaFin RS 10/2026, EU AI Act)"
-          >
-            <Radio className="w-3 h-3 text-cyan-400 animate-pulse" />
-            <span className="hidden xl:inline">Horizon-Monitor</span>
-            <span className="xl:hidden">Horizon</span>
-          </button>
-        )}
-
-        {/* Day 40: DORA Art. 28(3) Register of Information & Portfolio Batch Remediation Trigger */}
-        {onOpenDoraRegister && (
-          <button
-            onClick={onOpenDoraRegister}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-indigo-500/30 hover:border-indigo-500/70 text-indigo-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="DORA Art. 28(3) Informationsregister & Portfolio-Massensanierung (ESA JC 2024 05 / BaFin)"
-          >
-            <ClipboardList className="w-3 h-3 text-indigo-400" />
-            <span className="hidden xl:inline">DORA-Register</span>
-            <span className="xl:hidden">Register</span>
-          </button>
-        )}
-
-        {/* Day 41: Autonomous AI Contract Negotiation Simulator Trigger */}
-        {onOpenNegotiationSim && (
-          <button
-            onClick={onOpenNegotiationSim}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-teal-500/30 hover:border-teal-500/70 text-teal-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="KI-Verhandlungs-Simulator & Stresstest (DORA Art. 30, BaFin RS 10/2026, CLOUD Act)"
-          >
-            <Handshake className="w-3 h-3 text-teal-400" />
-            <span className="hidden xl:inline">Verhandlungs-Simulator</span>
-            <span className="xl:hidden">Simulator</span>
-          </button>
-        )}
-
-        {/* Day 43: Autonomous Ragas & TruLens Evaluation Engine Trigger */}
-        {onOpenRagasEval && (
-          <button
-            onClick={onOpenRagasEval}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-emerald-500/30 hover:border-emerald-500/70 text-emerald-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="Ragas & TruLens RAG-Triad Evaluation (EU AI Act Art. 12, DORA Art. 30, Faithfulness > 90%)"
-          >
-            <Target className="w-3 h-3 text-emerald-400" />
-            <span className="hidden xl:inline">Ragas-Eval</span>
-            <span className="xl:hidden">Eval</span>
-          </button>
-        )}
-
-        {/* Day 44: Contract Hierarchy & Statutory Precedence Graph Trigger */}
-        {onOpenContractHierarchy && (
-          <button
-            onClick={onOpenContractHierarchy}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-blue-500/30 hover:border-blue-500/70 text-blue-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="Vertragshierarchie & BGB § 305b Kollisions-Graph (Einzelauftrag > SLA > AVV > AGB)"
-          >
-            <Network className="w-3 h-3 text-blue-400" />
-            <span className="hidden xl:inline">Hierarchie-Graph</span>
-            <span className="xl:hidden">Hierarchie</span>
-          </button>
-        )}
-
-        {/* Day 45: EU AI Act & BaFin MaRisk AT 7.2 Conformity Auditor Trigger */}
-        {onOpenEuAiAct && (
-          <button
-            onClick={onOpenEuAiAct}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-violet-500/30 hover:border-violet-500/70 text-violet-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="EU AI Act (VO 2024/1689) & BaFin MaRisk AT 7.2 Konformitätsprüfung & Art. 27 FRIA"
-          >
-            <Cpu className="w-3 h-3 text-violet-400" />
-            <span className="hidden xl:inline">EU AI Act</span>
-            <span className="xl:hidden">AI Act</span>
-          </button>
-        )}
-
-        {/* Day 46: NIS-2 & DORA Art. 19 Incident Triage Trigger */}
-        {onOpenIncidentTriage && (
-          <button
-            onClick={onOpenIncidentTriage}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-orange-500/30 hover:border-orange-500/70 text-orange-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="NIS-2 (§ 32 BSIG-E) & DORA Art. 19 Vorfalls-Meldewesen (24h / 72h / 1 Monat)"
-          >
-            <Siren className="w-3 h-3 text-orange-400" />
-            <span className="hidden xl:inline">Meldewesen</span>
-            <span className="xl:hidden">NIS-2</span>
-          </button>
-        )}
-
-        {/* Day 47: DORA Art. 26 TLPT / TIBER-DE Trigger */}
-        {onOpenTlpt && (
-          <button
-            onClick={onOpenTlpt}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-pink-500/30 hover:border-pink-500/70 text-pink-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="DORA Art. 26-27 TLPT & Bundesbank TIBER-DE Red-Team Auditor"
-          >
-            <Swords className="w-3 h-3 text-pink-400" />
-            <span className="hidden xl:inline">TLPT</span>
-            <span className="xl:hidden">TLPT</span>
-          </button>
-        )}
-
-        {/* Day 48: BSI TR-02102-1 & Schrems TIA Trigger */}
-        {onOpenCryptoGov && (
-          <button
-            onClick={onOpenCryptoGov}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-cyan-500/30 hover:border-cyan-500/70 text-cyan-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="BSI TR-02102-1 Krypto-Governance, EU-HSM BYOK/HYOK & Schrems TIA"
-          >
-            <KeyRound className="w-3 h-3 text-cyan-400" />
-            <span className="hidden xl:inline">HSM & TIA</span>
-            <span className="xl:hidden">HSM</span>
-          </button>
-        )}
-
-        {/* Day 50: BSI C5 Type II & Gaia-X Trigger */}
-        {onOpenBsiC5 && (
-          <button
-            onClick={onOpenBsiC5}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-teal-500/30 hover:border-teal-500/70 text-teal-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="BSI C5:2020 Typ II & Gaia-X Cloud-Souveränitäts-Auditor"
-          >
-            <Server className="w-3 h-3 text-teal-400" />
-            <span className="hidden xl:inline">BSI C5</span>
-            <span className="xl:hidden">C5</span>
-          </button>
-        )}
-
-        {/* Day 51: Sovereign FinOps & SLA Credits Trigger */}
-        {onOpenFinOpsSla && (
-          <button
-            onClick={onOpenFinOpsSla}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-lime-500/30 hover:border-lime-500/70 text-lime-400 text-[10px] font-mono cursor-pointer transition-all shadow-sm font-bold shrink-0"
-            title="Sovereign AI FinOps Token-Einsparung & BGB § 339 SLA-Gutschrift Engine"
-          >
-            <Coins className="w-3 h-3 text-lime-400" />
-            <span className="hidden xl:inline">FinOps & SLA</span>
-            <span className="xl:hidden">FinOps</span>
-          </button>
-        )}
-        </div>
 
         {/* High-Craft Sovereign Infrastructure Indicator (Option A) */}
         <div className="relative group hidden 2xl:block">
