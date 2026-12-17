@@ -90,10 +90,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Enterprise CORS middleware configuration
+# Enterprise CORS middleware configuration (supports production BACKEND_CORS_ORIGINS + local dev ports)
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_origins=settings.BACKEND_CORS_ORIGINS,
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -292,6 +293,17 @@ async def health_check(
         await redis.aclose()
 
     return health_status
+
+
+@app.get(
+    "/livez",
+    tags=["System"],
+    summary="Fast Container Liveness Probe",
+    status_code=status.HTTP_200_OK,
+)
+async def liveness_check() -> dict[str, str]:
+    """Zero-dependency liveness probe for container orchestrators."""
+    return {"status": "alive", "service": "docunorm-api"}
 
 
 @app.get(

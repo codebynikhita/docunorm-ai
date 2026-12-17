@@ -8,11 +8,11 @@
 
 ---
 
-## 🏆 Current Progress: Day 51 Complete! (51 / 90 Days)
+## 🏆 Current Progress: Day 61 Complete! (61 / 90 Days)
 
 ```
-[███████████████████████████████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 56.7% Completed
-Week 7 Certified & Week 8 Active • All Unit Tests Passing (210/210) • Sovereign FinOps & BSI C5 Live
+[█████████████████████████████████████████████████████████████░░░░░░░░░░░░░░░░░░░░░] 67.8% Completed
+Month 3 Deployment, CI/CD & Career Active • All Unit Tests Passing (213/213) • Production Docker & Interview Ready
 ```
 
 ---
@@ -782,8 +782,19 @@ Week 7 Certified & Week 8 Active • All Unit Tests Passing (210/210) • Sovere
 
 ---
 
-## 🎓 Month 3 (Dec 15, 2026 – Jan 18, 2027): Benchmarks, Cloud Deployment & Career
-* Automated Ragas/TruLens evaluation benchmarks (>95% accuracy target).
-* Live cloud deployment on Hetzner Sovereign Cloud (Falkenstein, Germany) + Vercel.
-* German Resume & Portfolio crafting: translating DocuNorm AI into high-impact CV bullet points.
-* German Tech Lead Mock Interviews: explaining Docker, pgvector, GDPR masking, and DORA compliance.
+## 🎓 Month 3 (Dec 9, 2026 – Jan 18, 2027): Production Hardening, Cloud Deployment & Career
+* [x] **Days 53–54 (Dec 9–10):** Production Networking, Health Probes & Multi-Stage Containerization (`backend/app/main.py`, `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/next.config.ts`, `docker-compose.prod.yml`).
+  * Enabled configurable production `BACKEND_CORS_ORIGINS` alongside localhost regex matching in `main.py` and added fast zero-dependency container liveness probe `/livez`.
+  * Configured Next.js `output: "standalone"` (`next.config.ts`) and built non-root multi-stage Dockerfiles for backend (`python:3.12-slim`) and frontend (`node:22-alpine`) plus full-stack `docker-compose.prod.yml`.
+  * Added production readiness verification suite (`backend/tests/test_production_readiness.py`: **213/213 tests passing**).
+* [x] **Days 55–56 (Dec 11–12):** Automated GitHub Actions CI/CD & Dependency Hygiene (`docs/ci-workflow.yml`, `backend/pyproject.toml`, `.dockerignore`).
+  * Authored `docs/ci-workflow.yml` (ready to copy into `.github/workflows/ci.yml` with `workflow` token scope) enforcing Ruff lint checks, Pytest (`213/213`), TypeScript (`tsc --noEmit`), ESLint (`eslint src/`), and Next.js production builds on every push/PR to `main`.
+  * Synced missing runtime dependencies (`aiosqlite`, `google-generativeai`) into `backend/pyproject.toml` and created `.dockerignore` excludes.
+* [x] **Days 57–58 (Dec 13–14):** Hetzner Sovereign Cloud + Vercel Blueprint & Documentation Refresh (`docs/DEPLOYMENT_HETZNER_VERCEL.md`, `.env.example`, `README.md`).
+  * Published reproducible single-node Hetzner Falkenstein (`fsn1`) Caddy TLS + split Vercel Edge topology guide (`docs/DEPLOYMENT_HETZNER_VERCEL.md`) and aligned `.env.example` with `NEXT_PUBLIC_API_URL`.
+  * Streamlined `README.md` around the **4 Core Engineering Pillars** (Verifiable Ingestion, GDPR Privacy Shield, Hybrid RAG + SSE/Cache, Observability/Ragas).
+* [x] **Days 59–61 (Dec 15–17):** Benchmark Verification, German CV Crafting & Tech Lead Interview Playbook (`docs/INTERVIEW_AND_CV_PLAYBOOK.md`).
+  * Authored German & English CV impact bullets anchored to verified metrics (92.0% Ragas Faithfulness, 0% Hallucination, 213/213 tests), a 2-minute architecture pitch, and 10 realistic German Tech Lead Q&As covering `pgvector`, Presidio masking, SSE cancellation, Redis semantic caching, OpenTelemetry, and standalone Docker builds.
+* [ ] **Remaining Month 3 Milestones (Dec 18 – Jan 18):**
+  * Live public deployment provisioning on Hetzner (`api.docunorm.de`) + Vercel (`app.docunorm.de`).
+  * Timed live mock interviews & company application sprint (SAP, Siemens, Allianz, Celonis, German AI startups).

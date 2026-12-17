@@ -1,0 +1,82 @@
+# ==============================================================================
+# DocuNorm AI — Full-Stack Sovereign Production Compose (Hetzner EU Deployment)
+# ==============================================================================
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: docunorm-postgres-prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-docunorm_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
+      POSTGRES_DB: ${POSTGRES_DB:-docunorm}
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+      - ./.docker/init-db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-docunorm_admin} -d ${POSTGRES_DB:-docunorm}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - docunorm-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: docunorm-redis-prod
+    restart: unless-stopped
+    volumes:
+      - redis_prod_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - docunorm-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: docunorm-api-prod
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    networks:
+      - docunorm-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    container_name: docunorm-web-prod
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    networks:
+      - docunorm-net
+
+volumes:
+  postgres_prod_data:
+  redis_prod_data:
+
+networks:
+  docunorm-net:
+    driver: bridge

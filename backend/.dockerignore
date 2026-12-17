@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+docunorm_local.db*
+reports/
+storage/
+tests/
+scripts/
+*.pdf
