@@ -9,13 +9,13 @@
 ### English (International Engineering Roles in Germany)
 **DocuNorm AI — Privacy-First Regulatory Document Intelligence Platform** (`Python`, `FastAPI`, `Next.js 16`, `PostgreSQL + pgvector`, `Redis`, `Docker`)
 - **2-Stage Hybrid RAG with Verifiable Bounding-Box Citations:** Built a FastAPI + `pgvector` pipeline (`PyMuPDF` millimeter coordinate extraction, 1024-dim `BAAI/bge-m3` dense retrieval + Okapi BM25 & Cross-Encoder re-ranking) grounding every compliance answer in exact PDF page highlights; achieved **92.0% Faithfulness** and **0.0% hallucinations** on internal Ragas benchmarks.
-- **GDPR / BDSG Pre-Inference Privacy Shield & Multi-Tenancy:** Engineered a sovereign PII masking firewall sanitizing German Tax IDs (*Steuer-ID*), IBANs, and personal entities prior to vector embedding or Gemini inference, paired with tenant-scoped isolation (`X-Tenant-ID` / PostgreSQL RLS).
+- **GDPR / BDSG Pre-Inference Privacy Shield & Multi-Tenancy:** Engineered a zero-dependency PII masking firewall (`privacy.py`) sanitizing German Tax IDs (*Steuer-ID*), IBANs, emails, and `+49` phone numbers prior to vector embedding or Gemini inference, paired with tenant-scoped isolation (`X-Tenant-ID` / PostgreSQL RLS).
 - **Real-Time Streaming, Semantic Caching & Observability:** Implemented abortable SSE token streaming (`AbortController` + `request.is_disconnected()`), dual-tier exact SHA-256 + cosine semantic Redis caching, W3C OpenTelemetry trace propagation, Prometheus `/metrics`, multi-stage Docker builds, and CI pipelines (`210+` Pytest checks, TypeScript, ESLint).
 
 ### Deutsch (Bewerbungen bei DAX-Konzernen & Mittelstand)
 **DocuNorm AI — Datenschutzkonforme KI-Vertragsprüfung & RegTech-Plattform** (`Python`, `FastAPI`, `Next.js`, `PostgreSQL/pgvector`, `Redis`, `Docker`)
 - **Hybrid-RAG & revisionssichere Quellenbelege:** Entwicklung einer `FastAPI`-/`pgvector`-Pipeline (`PyMuPDF` Koordinatenextraktion, BM25 + Cross-Encoder Re-Ranking) mit punktgenauer PDF-Markierung und **92,0 % Faithfulness** sowie **0,0 % Halluzinationsrate** im automatisierten Ragas-Benchmark.
-- **DSGVO-Privacy-Firewall & Mandantentrennung:** Vorgelagerte Anonymisierung von IBANs, Steuer-IDs und Personendaten vor dem LLM-Aufruf sowie strikte Mandantenisolation (`X-Tenant-ID` / PostgreSQL Row-Level Security).
+- **DSGVO-Privacy-Firewall & Mandantentrennung:** Vorgelagerte, abhängigkeitsfreie Anonymisierung von IBANs, Steuer-IDs, E-Mails und Rufnummern (`privacy.py`) vor dem LLM-Aufruf sowie strikte Mandantenisolation (`X-Tenant-ID` / PostgreSQL Row-Level Security).
 - **Produktionsreife KI-Infrastruktur:** Implementierung von abbrechbarem Server-Sent-Events Streaming (`SSE`), zweistufigem semantischem Redis-Cache, OpenTelemetry W3C-Tracing, Prometheus-Metriken sowie Multi-Stage Dockerfiles & GitHub Actions CI (`210+` Pytest-Tests).
 
 ---

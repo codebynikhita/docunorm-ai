@@ -229,7 +229,7 @@ export const GovernanceHubModal: React.FC<GovernanceHubModalProps> = ({
         <div className="mx-6 mt-5 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="font-bold text-emerald-400">Kern-Pipeline: </span>
-            PDF Bounding-Box Parser → Presidio DSGVO-Maskierung → pgvector + Cross-Encoder RAG → Gemini / Sovereign SSE Audit
+            PDF Bounding-Box Parser → DSGVO Privacy-Firewall → pgvector + Cross-Encoder RAG → Gemini / Sovereign SSE Audit
           </div>
           <span className="font-mono text-[11px] text-slate-400">Tipp: ⌘K für Direktzugriff</span>
         </div>
