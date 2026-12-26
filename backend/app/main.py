@@ -7,6 +7,7 @@ from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from redis.asyncio import Redis
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -19,6 +20,7 @@ from app.core.metrics import (
     HTTP_REQUESTS_TOTAL,
     generate_prometheus_exposition,
 )
+from app.core.rate_limiter import rate_limiter
 from app.core.tenant import (
     ALLIANZ_TENANT_ID,
     BMW_TENANT_ID,
@@ -101,6 +103,21 @@ app.add_middleware(
 )
 
 
+RATE_LIMIT_EXEMPT_PATHS = frozenset(
+    {"/livez", "/health", "/api/v1/health", "/metrics", "/openapi.json", "/docs", "/redoc"}
+)
+
+
+def _apply_security_headers(response: Response, app_env: str) -> None:
+    """Attach baseline OWASP HTTP security headers to every API response."""
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    if app_env == "production":
+        response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
+
+
 @app.middleware("http")
 async def add_us_enterprise_telemetry(request: Request, call_next) -> Response:
     """
@@ -142,6 +159,31 @@ async def add_us_enterprise_telemetry(request: Request, call_next) -> Response:
             except (ValueError, TypeError):
                 resolved_tenant_id = None
 
+    rate_limit_remaining: int | None = None
+    if settings.RATE_LIMIT_ENABLED and request.url.path not in RATE_LIMIT_EXEMPT_PATHS:
+        client_host = request.client.host if request.client else "testclient"
+        rate_key = f"{resolved_tenant_id or raw_tenant or 'default'}:{client_host}"
+        allowed, rate_limit_remaining, retry_after = rate_limiter.check(
+            rate_key, settings.RATE_LIMIT_RPM
+        )
+        if not allowed:
+            reset_trace_context(trace_tokens)
+            blocked = JSONResponse(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                content={
+                    "detail": "Rate limit exceeded",
+                    "retry_after_seconds": retry_after,
+                },
+                headers={
+                    "Retry-After": str(retry_after),
+                    "X-RateLimit-Limit": str(settings.RATE_LIMIT_RPM),
+                    "X-RateLimit-Remaining": "0",
+                    "X-Request-ID": request_id,
+                },
+            )
+            _apply_security_headers(blocked, settings.APP_ENV)
+            return blocked
+
     tenant_token = None
     if resolved_tenant_id:
         tenant_token = set_current_tenant_id(resolved_tenant_id)
@@ -182,6 +224,10 @@ async def add_us_enterprise_telemetry(request: Request, call_next) -> Response:
     response.headers["X-BaFin-Compliance-Seal"] = "DORA-Art30-KWG25b-Verified"
     response.headers["X-Tenant-ID"] = str(active_tenant)
     response.headers["X-Multi-Tenant-Policy"] = "Row-Level-Security-Isolated"
+    if rate_limit_remaining is not None:
+        response.headers["X-RateLimit-Limit"] = str(settings.RATE_LIMIT_RPM)
+        response.headers["X-RateLimit-Remaining"] = str(rate_limit_remaining)
+    _apply_security_headers(response, settings.APP_ENV)
 
     return response
 

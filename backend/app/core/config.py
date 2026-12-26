@@ -50,13 +50,15 @@ class Settings(BaseSettings):
             return f"redis://:{self.REDIS_PASSWORD}@{self.REDIS_HOST}:{self.REDIS_PORT}/{self.REDIS_DB}"
         return f"redis://{self.REDIS_HOST}:{self.REDIS_PORT}/{self.REDIS_DB}"
 
-    # Backend API Networking
+    # Backend API Networking & Protection
     BACKEND_HOST: str = "0.0.0.0"
     BACKEND_PORT: int = 8000
     BACKEND_CORS_ORIGINS: list[str] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ]
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_RPM: int = 600
 
     # AI & Retrieval Models
     GEMINI_API_KEY: str | None = None

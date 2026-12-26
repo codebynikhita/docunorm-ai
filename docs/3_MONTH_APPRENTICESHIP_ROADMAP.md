@@ -8,11 +8,11 @@
 
 ---
 
-## 🏆 Current Progress: Day 63 Complete! (63 / 90 Days)
+## 🏆 Current Progress: Day 70 Complete! (70 / 90 Days)
 
 ```
-[███████████████████████████████████████████████████████████████░░░░░░░░░░░░░░░░░░░] 70.0% Completed
-Month 3 Production & Career Polish • All Unit Tests Passing (214/214) • 4-Pillar E2E & Live Demo Ready
+[██████████████████████████████████████████████████████████████████████░░░░░░░░░░░░░░░░░░░░] 77.8% Completed
+Month 3 Production Hardening & DACH Career • All Unit Tests Passing (219/219) • Rate Limiting, OWASP Headers & Benchmark Verified
 ```
 
 ---
@@ -799,6 +799,15 @@ Month 3 Production & Career Polish • All Unit Tests Passing (214/214) • 4-Pi
   * Built `test_core_e2e_flow.py` chaining PyMuPDF coordinate parsing -> zero-dependency PII masking (`IBAN`, `STEUER_ID`, `EMAIL`) -> Cross-Encoder statutory re-ranking -> Ragas Faithfulness (`92.0%` / `0%` hallucination) & Prometheus/OpenTelemetry trace headers (**214/214 Pytest passing**).
   * Created `backend/scripts/verify_production_stack.py` validating container files, `.env.example` parity, `/livez`, `130` OpenAPI paths, and Ragas gates in one clean CLI (0 Ruff errors).
   * Aligned `privacy.py` accuracy across `GovernanceHubModal.tsx` and `INTERVIEW_AND_CV_PLAYBOOK.md`, and created a 5-minute click-by-click live interview script (`docs/DEMO_WALKTHROUGH_SCRIPT.md`).
-* [ ] **Remaining Month 3 Milestones (Dec 20 – Jan 18):**
+* [x] **Days 64–66 (Dec 20–22):** Sovereign API Security Hardening, Rate Limiting & Encrypted Backup Ops (`backend/app/core/rate_limiter.py`, `backend/app/core/config.py`, `backend/app/main.py`, `scripts/backup_sovereign_node.sh`).
+  * Implemented thread-safe tenant/IP-scoped `SlidingWindowRateLimiter` (`RATE_LIMIT_ENABLED`, `RATE_LIMIT_RPM=600`), returning HTTP `429` JSON payloads with `Retry-After`, `X-RateLimit-Limit`, and `X-RateLimit-Remaining` headers while exempting probe & observability paths (`/livez`, `/health`, `/api/v1/health`, `/metrics`, `/openapi.json`, `/docs`, `/redoc`).
+  * Enforced baseline OWASP HTTP security headers across all responses (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and production-only `Strict-Transport-Security`).
+  * Created `scripts/backup_sovereign_node.sh` for PostgreSQL `pg_dump` + sovereign storage tarball archiving with SHA-256 checksum manifests (validated via `bash -n`).
+* [x] **Days 67–68 (Dec 23–24):** Async HTTP Latency Benchmarking & Security Regression Suite (`backend/scripts/benchmark_http_latency.py`, `backend/tests/test_security_and_ratelimit.py`).
+  * Built `benchmark_http_latency.py` with `httpx.AsyncClient(ASGITransport)` (120 concurrent requests across `/livez`, `/metrics`, `/api/v1/eval/ragas/latest`, and `/api/v1/rerank`): **0 errors**, P50 **4.48–7.03 ms**, P95 **4.97–7.75 ms**, P99 **5.12–8.03 ms** (**743–1,119 RPS**).
+  * Added `test_security_and_ratelimit.py` validating OWASP headers, production HSTS toggling, sliding-window rate-limiter unit bounds, HTTP `429` + multi-tenant isolation, probe exemptions, and PBKDF2-HMAC-SHA256 / HMAC-SHA256 JWT verification (**219/219 backend Pytest passing**, **0 Ruff errors**, clean **TypeScript / ESLint / Next.js production build**).
+* [x] **Days 69–70 (Dec 25–26):** DACH Enterprise Application Packet & 45-Minute Mock Interview Rubric (`docs/GERMAN_APPLICATION_PACKET.md`).
+  * Authored tailored target positioning matrix (SAP, Siemens, Allianz, Munich Re, Celonis, Aleph Alpha, DeepL), German *Anschreiben* and English cover letter templates, plus a timed 45-minute German Tech Lead mock interview script & scoring rubric.
+* [ ] **Remaining Month 3 Milestones (Dec 27 – Jan 18):**
   * Live public deployment provisioning on Hetzner (`api.docunorm.de`) + Vercel (`app.docunorm.de`).
   * Timed live mock interviews & company application sprint (SAP, Siemens, Allianz, Celonis, German AI startups).
